@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhijit Biswas | IIT Kanpur</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax for LaTeX Rendering -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        :root {
+            --primary: #003366;
+            --link: #0056b3;
+            --link-hover: #002244;
+            --bg-body: #f8f9fa;
+            --bg-card: #ffffff;
+            --border: #e2e8f0;
+            --text: #2d3748;
+            --text-muted: #718096;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text);
+            background-color: var(--bg-body);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--link);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--link-hover);
+            text-decoration: underline;
+        }
+
+        /* Top Navigation Bar */
+        .navbar {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            height: 60px;
+        }
+
+        .nav-brand {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        /* Main Grid Layout */
+        .layout-wrapper {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+        }
+
+        /* Sidebar Profile */
+        .sidebar {
+            background: var(--bg-card);
+            padding: 24px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            height: fit-content;
+        }
+
+        .profile-img {
+            width: 100%;
+            max-width: 180px;
+            height: auto;
+            border-radius: 50%;
+            display: block;
+            margin: 0 auto 16px;
+            border: 2px solid var(--border);
+        }
+
+        .profile-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .profile-title {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .sidebar-links {
+            list-style: none;
+            border-top: 1px solid var(--border);
+            padding-top: 16px;
+        }
+
+        .sidebar-links li {
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-links i {
+            width: 18px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* Content Area */
+        .content {
+            background: var(--bg-card);
+            padding: 35px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section h2 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 6px;
+            margin-bottom: 16px;
+        }
+
+        .item-list {
+            padding-left: 20px;
+        }
+
+        .item-list li {
+            margin-bottom: 12px;
+        }
+
+        footer {
+            max-width: 1100px;
+            margin: 0 auto 40px;
+            padding: 0 20px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .layout-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .nav-container {
+                flex-direction: column;
+                height: auto;
+                padding: 15px;
+            }
+            .nav-links {
+                margin-top: 10px;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <span class="nav-brand">Abhijit Biswas</span>
+            <ul class="nav-links">
+                <li><a href="#about">Home</a></li>
+                <li><a href="#research">Research</a></li>
+                <li><a href="#teaching">Teaching</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Layout -->
+    <div class="layout-wrapper">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <img src="profile.jpg" alt="Abhijit Biswas" class="profile-img">
+            
+            <div class="profile-name">Abhijit Biswas</div>
+            <div class="profile-title">
+                Assistant Professor<br>
+                Department of Mathematics & Statistics<br>
+                IIT Kanpur
+            </div>
+
+            <ul class="sidebar-links">
+                <li><i class="fa-solid fa-location-dot"></i> IIT Kanpur, UP, India</li>
+                <li><i class="fa-solid fa-envelope"></i> <a href="mailto:your_email@iitk.ac.in">Email</a></li>
+                <li><i class="fa-solid fa-graduation-cap"></i> <a href="#" target="_blank">Google Scholar</a></li>
+                <li><i class="fa-brands fa-github"></i> <a href="https://github.com/abhibsws" target="_blank">GitHub</a></li>
+                <li><i class="fa-solid fa-file-pdf"></i> <a href="#" target="_blank">Curriculum Vitae</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            
+            <!-- About Section -->
+            <section id="about" class="section">
+                <h2>About Me</h2>
+                <p>
+                    I am an Assistant Professor in the Department of Mathematics and Statistics at the Indian Institute of Technology Kanpur (IIT Kanpur). My research primarily focuses on the design, analysis, and implementation of robust numerical methods for Partial Differential Equations (PDEs).
+                </p>
+            </section>
+
+            <!-- Research Section -->
+            <section id="research" class="section">
+                <h2>Research Interests</h2>
+                <ul class="item-list">
+                    <li><strong>Numerical Analysis for PDEs:</strong> Monotone & high-order schemes, structure-preserving discretizations, finite volume methods, and flux functions.</li>
+                    <li><strong>Scientific Computing & Solvers:</strong> Non-linear system solvers (e.g., Newton's method, Broyden's method), contraction mapping applications, and stability analysis.</li>
+                    <li><strong>Software Implementations:</strong> Numerical algorithm verification, MATLAB templates for comparative scheme analysis, and scientific computing.</li>
+                </ul>
+            </section>
+
+            <!-- Teaching Section -->
+            <section id="teaching" class="section">
+                <h2>Teaching & Course Work</h2>
+                <ul class="item-list">
+                    <li>
+                        <strong>MTH 308: Numerical Analysis and Scientific Computing – I</strong><br>
+                        <em>Topics covered:</em> Direct and iterative methods for linear/nonlinear systems, floating-point arithmetic, convergence analysis, and hands-on numerical labs.
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="section">
+                <h2>Contact</h2>
+                <p>
+                    <strong>Department of Mathematics and Statistics</strong><br>
+                    Indian Institute of Technology Kanpur<br>
+                    Kanpur, Uttar Pradesh, 208016, India<br>
+                    <strong>Email:</strong> <a href="mailto:your_email@iitk.ac.in">your_email@iitk.ac.in</a>
+                </p>
+            </section>
+
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Abhijit Biswas. Powered by GitHub Pages.</p>
+    </footer>
+
+</body>
+</html>
