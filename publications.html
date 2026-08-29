@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publications &amp; Talks | Abhijit Biswas</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax for LaTeX Rendering -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        :root {
+            --primary: #003366;
+            --link: #0056b3;
+            --link-hover: #002244;
+            --bg-body: #f8f9fa;
+            --bg-card: #ffffff;
+            --border: #e2e8f0;
+            --text: #2d3748;
+            --text-muted: #718096;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text);
+            background-color: var(--bg-body);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--link);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--link-hover);
+            text-decoration: underline;
+        }
+
+        /* Top Navigation Bar */
+        .navbar {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            height: 60px;
+        }
+
+        .nav-brand {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a.active {
+            font-weight: 700;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        /* Main Grid Layout */
+        .layout-wrapper {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+        }
+
+        /* Sidebar Profile */
+        .sidebar {
+            background: var(--bg-card);
+            padding: 24px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            height: fit-content;
+        }
+
+        .profile-img {
+            width: 100%;
+            max-width: 180px;
+            height: auto;
+            border-radius: 50%;
+            display: block;
+            margin: 0 auto 16px;
+            border: 2px solid var(--border);
+        }
+
+        .profile-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .profile-title {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .sidebar-links {
+            list-style: none;
+            border-top: 1px solid var(--border);
+            padding-top: 16px;
+        }
+
+        .sidebar-links li {
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-links i {
+            width: 18px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* Content Area */
+        .content {
+            background: var(--bg-card);
+            padding: 35px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        .section {
+            margin-bottom: 22px;
+        }
+
+        .section h2 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 5px;
+            margin-bottom: 12px;
+        }
+
+        /* Publication List Styling */
+        .pub-list {
+            list-style: decimal;
+            list-style-position: outside;
+            padding-left: 2rem;
+        }
+
+        .pub-list .pub-item {
+            display: list-item;
+            padding-left: 0.35rem;
+        }
+
+        /* Talk List Styling with Square Bullets */
+        .talk-list {
+            list-style: square;
+            list-style-position: outside;
+            padding-left: 1.5rem;
+        }
+
+        .talk-item {
+            display: list-item;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .pub-item, .talk-item {
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .pub-item:last-child, .talk-item:last-child {
+            border-bottom: none;
+        }
+
+        .citation {
+            font-size: 0.96rem;
+            line-height: 1.55;
+        }
+
+        .citation strong.author-name {
+            color: var(--primary);
+        }
+
+        .talk-event {
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .talk-meta {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        footer {
+            max-width: 1100px;
+            margin: 0 auto 40px;
+            padding: 0 20px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .layout-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .nav-container {
+                flex-direction: column;
+                height: auto;
+                padding: 15px;
+            }
+            .nav-links {
+                margin-top: 10px;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <span class="nav-brand">Abhijit Biswas</span>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="publications.html" class="active">Publications</a></li>
+                <li><a href="teaching.html">Teaching</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Layout -->
+    <div class="layout-wrapper">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <img src="PhotoAbhijitBiswas.jpg" alt="Abhijit Biswas" class="profile-img">
+            
+            <div class="profile-name">Abhijit Biswas</div>
+            <div class="profile-title">
+                Assistant Professor<br>
+                Department of Mathematics and Statistics<br>
+                IIT Kanpur
+            </div>
+
+            <ul class="sidebar-links">
+                <li><i class="fa-solid fa-location-dot"></i> IIT Kanpur, UP, India</li>
+                <li><i class="fa-solid fa-envelope"></i> <a href="mailto:abhijit@iitk.ac.in">abhijit@iitk.ac.in</a></li>
+                <li><i class="fa-solid fa-graduation-cap"></i> <a href="https://scholar.google.com/citations?user=seW9mpUAAAAJ&amp;hl=en&amp;oi=ao" target="_blank">Google Scholar</a></li>
+                <li><i class="fa-brands fa-orcid"></i> <a href="https://orcid.org/0000-0002-0741-6303" target="_blank">ORCID</a></li>
+                <li><i class="fa-brands fa-github"></i> <a href="https://github.com/abhibsws" target="_blank">GitHub</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            
+            <!-- Journal Publications -->
+            <section class="section">
+                <h2>Journal Publications</h2>
+                <ol class="pub-list">
+                    <li class="pub-item">
+                        <p class="citation">S. B. Roberts, D. Shirokoff, <strong class="author-name">A. Biswas</strong>, B. Seibold. <a href="https://doi.org/10.1007/s10543-026-01133-9" target="_blank" rel="noopener">A stiff order condition theory for Runge–Kutta methods applied to semilinear ODEs.</a> <strong><em>BIT Numerical Mathematics</em></strong>, 66(3), Article 52, 2026. <a href="https://arxiv.org/abs/2505.15099" target="_blank" rel="noopener">arXiv:2505.15099 [math.NA]</a>.</p>
+                    </li>
+                    <li class="pub-item">
+                        <p class="citation"><strong class="author-name">A. Biswas</strong>, L. S. Busaleh, D. I. Ketcheson, C. Muñoz-Moncayo, M. Rajvanshi. <a href="https://doi.org/10.1111/sapm.70129" target="_blank" rel="noopener">A hyperbolic approximation of the nonlinear Schrödinger equation.</a> <strong><em>Studies in Applied Mathematics</em></strong>, 155(4), e70129, 2025. <a href="https://arxiv.org/abs/2505.21424" target="_blank" rel="noopener">arXiv:2505.21424 [math.NA]</a>.</p>
+                    </li>
+                    <li class="pub-item">
+                        <p class="citation"><strong class="author-name">A. Biswas</strong>, D. I. Ketcheson, H. Ranocha, J. Schütz. <a href="https://doi.org/10.1007/s10915-025-02898-x" target="_blank" rel="noopener">Traveling-wave solutions and structure-preserving numerical methods for a hyperbolic approximation of the Korteweg–de Vries equation.</a> <strong><em>Journal of Scientific Computing</em></strong>, 103(3), Article 90, 2025. <a href="https://arxiv.org/abs/2412.17117" target="_blank" rel="noopener">arXiv:2412.17117 [math.NA]</a>.</p>
+                    </li>
+                    <li class="pub-item">
+                        <p class="citation">D. I. Ketcheson, <strong class="author-name">A. Biswas</strong>. <a href="https://doi.org/10.1088/1361-6544/adc6e8" target="_blank" rel="noopener">Approximation of arbitrarily high-order PDEs by first-order hyperbolic relaxation.</a> <strong><em>Nonlinearity</em></strong>, 38(5), 055002, 2025. <a href="https://arxiv.org/abs/2405.16841" target="_blank" rel="noopener">arXiv:2405.16841 [math.AP]</a>.</p>
+                    </li>
+                    <li class="pub-item">
+                        <p class="citation"><strong class="author-name">A. Biswas</strong>, D. I. Ketcheson, S. Roberts, B. Seibold, D. Shirokoff. <a href="https://doi.org/10.1137/23M1606812" target="_blank" rel="noopener">Explicit Runge–Kutta methods that alleviate order reduction.</a> <strong><em>SIAM Journal on Numerical Analysis</em></strong>, 63(4), 1398–1426, 2025. <a href="https://arxiv.org/abs/2310.02817" target="_blank" rel="noopener">arXiv:2310.02817 [math.NA]</a>.</p>
+                    </li>
+                    <li class="pub-item">
+                        <p class="citation"><strong class="author-name">A. Biswas</strong>, D. I. Ketcheson. <a href="https://doi.org/10.1137/23M1598118" target="_blank" rel="noopener">Accurate solution of the nonlinear Schrödinger equation via conservative multiple-relaxation ImEx methods.</a> <strong><em>SIAM Journal on Scientific Computing</em></strong>, 46(6), A3827–A3848, 2024. <a href="https://arxiv.org/abs/2309.02324" target="_blank" rel="noopener">arXiv:2309.02324 [math.NA]</a>.</p>
+                    </li>
+                    <li class="pub-item">
+                        <p class="citation"><strong class="author-name">A. Biswas</strong>, D. I. Ketcheson, B. Seibold, D. Shirokoff. <a href="https://doi.org/10.1137/22M1483943" target="_blank" rel="noopener">Algebraic structure of the weak stage order conditions for Runge–Kutta methods.</a> <strong><em>SIAM Journal on Numerical Analysis</em></strong>, 62(1), 48–72, 2024. <a href="https://arxiv.org/abs/2204.03603" target="_blank" rel="noopener">arXiv:2204.03603 [math.NA]</a>.</p>
+                    </li>
+                    <li class="pub-item">
+                        <p class="citation"><strong class="author-name">A. Biswas</strong>, D. I. Ketcheson. <a href="https://doi.org/10.1007/s10915-023-02312-4" target="_blank" rel="noopener">Multiple-relaxation Runge–Kutta methods for conservative dynamical systems.</a> <strong><em>Journal of Scientific Computing</em></strong>, 97(1), Article 4, 2023. <a href="https://arxiv.org/abs/2302.05235" target="_blank" rel="noopener">arXiv:2302.05235 [math.NA]</a>.</p>
+                    </li>
+                    <li class="pub-item">
+                        <p class="citation"><strong class="author-name">A. Biswas</strong>, D. I. Ketcheson, B. Seibold, D. Shirokoff. <a href="https://doi.org/10.2140/camcos.2023.18.1" target="_blank" rel="noopener">Design of DIRK schemes with high weak stage order.</a> <strong><em>Communications in Applied Mathematics and Computational Science</em></strong>, 18(1), 1–28, 2023. <a href="https://arxiv.org/abs/2204.11264" target="_blank" rel="noopener">arXiv:2204.11264 [math.NA]</a>.</p>
+                    </li>
+                    <li class="pub-item">
+                        <p class="citation">Z. Li, <strong class="author-name">A. Biswas</strong>, J. Finkelstein, S. Grein, Y. Kapoor, M. Milewski, G. Queisser. <a href="https://doi.org/10.1016/j.xphs.2020.10.042" target="_blank" rel="noopener">Modeling drug absorption from the dermis after an injection.</a> <strong><em>Journal of Pharmaceutical Sciences</em></strong>, 110(3), 1279–1291.e1, 2021.</p>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- Preprints / Working Papers -->
+            <section class="section">
+                <h2>Preprints &amp; Submitted Papers</h2>
+                <ol class="pub-list">
+                    <li class="pub-item">
+                        <p class="citation">S. Bleecke, <strong class="author-name">A. Biswas</strong>, D. I. Ketcheson, H. Ranocha, J. Schütz. <a href="https://arxiv.org/abs/2511.10044" target="_blank" rel="noopener">Asymptotic-preserving and energy-conserving methods for a hyperbolic approximation of the BBM equation.</a> Preprint, 2025. <a href="https://arxiv.org/abs/2511.10044" target="_blank" rel="noopener">arXiv:2511.10044 [math.NA]</a>.</p>
+                    </li>
+                    <li class="pub-item">
+                        <p class="citation"><strong class="author-name">A. Biswas</strong>, B. Seibold. <a href="https://arxiv.org/abs/2010.15365" target="_blank" rel="noopener">Infinite time solutions of numerical schemes for advection problems.</a> Preprint, 2020. <a href="https://arxiv.org/abs/2010.15365" target="_blank" rel="noopener">arXiv:2010.15365 [math.NA]</a>.</p>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- Talks & Conferences -->
+            <section class="section">
+                <h2>Talks &amp; Conference Presentations</h2>
+                <ul class="talk-list">
+                    <li class="talk-item">
+                        <div class="talk-event">Innovative and Efficient Strategies for Stiff Differential Equations</div>
+                        <div class="talk-meta"><strong>Speaker</strong> · ICERM, Brown University, USA · July 2025</div>
+                    </li>
+                    <li class="talk-item">
+                        <div class="talk-event">National Conference on Data Predictive Analytics &amp; Numerical Simulations</div>
+                        <div class="talk-meta"><strong>Speaker</strong> · IIT (ISM) Dhanbad, India · April 2025</div>
+                    </li>
+                    <li class="talk-item">
+                        <div class="talk-event">Special Session, The 14th AIMS Conference</div>
+                        <div class="talk-meta"><strong>Speaker</strong> · NYU Abu Dhabi, UAE · December 2024</div>
+                    </li>
+                    <li class="talk-item">
+                        <div class="talk-event">Minisymposium, International Conference on Scientific Computation and Differential Equations (SciCADE 2024)</div>
+                        <div class="talk-meta"><strong>Organiser and Speaker</strong> · Singapore · 2024</div>
+                    </li>
+                    <li class="talk-item">
+                        <div class="talk-event">ICM Special Program on “Numerical Methods for Nonlinear Hyperbolic PDEs”</div>
+                        <div class="talk-meta"><strong>Speaker</strong> · SUSTech, Shenzhen, China · 2024</div>
+                    </li>
+                    <li class="talk-item">
+                        <div class="talk-event">Innovations in the Numerical Treatment of Stiff Differential Equations (INdAM Workshop INSiDEs)</div>
+                        <div class="talk-meta"><strong>Speaker</strong> · Rome, Italy · 2024</div>
+                    </li>
+                    <li class="talk-item">
+                        <div class="talk-event">21st IMACS World Congress</div>
+                        <div class="talk-meta"><strong>Speaker</strong> · Rome, Italy · 2023</div>
+                    </li>
+                    <li class="talk-item">
+                        <div class="talk-event">International Congress on Industrial and Applied Mathematics (ICIAM)</div>
+                        <div class="talk-meta"><strong>Speaker</strong> · Tokyo, Japan · 2023</div>
+                    </li>
+                    <li class="talk-item">
+                        <div class="talk-event">Minisymposium, SIAM CSE23</div>
+                        <div class="talk-meta"><strong>Organiser and Speaker</strong> · Amsterdam, Netherlands · 2023</div>
+                    </li>
+                    <li class="talk-item">
+                        <div class="talk-event">SIAM CSE21</div>
+                        <div class="talk-meta"><strong>Speaker</strong> · Virtual Conference · 2021</div>
+                    </li>
+                    <li class="talk-item">
+                        <div class="talk-event">Graduate Student Seminar</div>
+                        <div class="talk-meta"><strong>Speaker</strong> · Department of Mathematics, Temple University, USA · 2020</div>
+                    </li>
+                    <li class="talk-item">
+                        <div class="talk-event">Applied Mathematics and Scientific Computing Seminar</div>
+                        <div class="talk-meta"><strong>Speaker</strong> · Department of Mathematics, Temple University, USA · 2020</div>
+                    </li>
+                    <li class="talk-item">
+                        <div class="talk-event">Recent Trends in Mathematics and its Applications in Computer Science</div>
+                        <div class="talk-meta"><strong>Speaker</strong> · Shyampur Siddheswari Mahavidyalaya, Calcutta University, India · 2020</div>
+                    </li>
+                    <li class="talk-item">
+                        <div class="talk-event">Temple Math Club</div>
+                        <div class="talk-meta"><strong>Speaker</strong> · Department of Mathematics, Temple University, USA · 2019</div>
+                    </li>
+                    <li class="talk-item">
+                        <div class="talk-event">Mid-Atlantic Numerical Analysis Day</div>
+                        <div class="talk-meta"><strong>Poster presentation</strong> · Temple University, USA · 2019</div>
+                    </li>
+                    <li class="talk-item">
+                        <div class="talk-event">Graduate Student Seminar</div>
+                        <div class="talk-meta"><strong>Speaker</strong> · Department of Mathematics, Temple University, USA · 2019</div>
+                    </li>
+                    <li class="talk-item">
+                        <div class="talk-event">International Congress on Industrial and Applied Mathematics (ICIAM)</div>
+                        <div class="talk-meta"><strong>Poster presentation</strong> · Spain · 2019</div>
+                    </li>
+                    <li class="talk-item">
+                        <div class="talk-event">Delmar Numerics Day</div>
+                        <div class="talk-meta"><strong>Speaker</strong> · University of Maryland, College Park, USA · 2019</div>
+                    </li>
+                    <li class="talk-item">
+                        <div class="talk-event">SIAM CSE19</div>
+                        <div class="talk-meta"><strong>Speaker</strong> · Spokane, Washington, USA · 2019</div>
+                    </li>
+                    <li class="talk-item">
+                        <div class="talk-event">Mid-Atlantic Numerical Analysis Day</div>
+                        <div class="talk-meta"><strong>Poster presentation</strong> · Temple University, USA · 2018</div>
+                    </li>
+                </ul>
+            </section>
+
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Abhijit Biswas. Powered by GitHub Pages.</p>
+    </footer>
+
+</body>
+</html>
