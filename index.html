@@ -82,6 +82,11 @@
             font-size: 0.95rem;
         }
 
+        .nav-links a.active {
+            font-weight: 700;
+            border-bottom: 2px solid var(--primary);
+        }
+
         /* Main Grid Layout */
         .layout-wrapper {
             max-width: 1100px;
@@ -156,7 +161,7 @@
         }
 
         .section {
-            margin-bottom: 35px;
+            margin-bottom: 25px;
         }
 
         .section h2 {
@@ -165,14 +170,6 @@
             border-bottom: 2px solid var(--border);
             padding-bottom: 6px;
             margin-bottom: 16px;
-        }
-
-        .item-list {
-            padding-left: 20px;
-        }
-
-        .item-list li {
-            margin-bottom: 12px;
         }
 
         footer {
@@ -207,10 +204,10 @@
         <div class="nav-container">
             <span class="nav-brand">Abhijit Biswas</span>
             <ul class="nav-links">
-                <li><a href="#about">Home</a></li>
-                <li><a href="#research">Research</a></li>
-                <li><a href="#teaching">Teaching</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="teaching.html">Teaching</a></li>
+                <li><a href="contact.html">Contact</a></li>
             </ul>
         </div>
     </nav>
@@ -220,7 +217,7 @@
         
         <!-- Sidebar -->
         <aside class="sidebar">
-            <img src="profile.jpg" alt="Abhijit Biswas" class="profile-img">
+            <img src="PhotoAbhijitBiswas.jpg" alt="Abhijit Biswas" class="profile-img">
             
             <div class="profile-name">Abhijit Biswas</div>
             <div class="profile-title">
@@ -231,57 +228,24 @@
 
             <ul class="sidebar-links">
                 <li><i class="fa-solid fa-location-dot"></i> IIT Kanpur, UP, India</li>
-                <li><i class="fa-solid fa-envelope"></i> <a href="mailto:your_email@iitk.ac.in">Email</a></li>
-                <li><i class="fa-solid fa-graduation-cap"></i> <a href="#" target="_blank">Google Scholar</a></li>
+                <li><i class="fa-solid fa-envelope"></i> <a href="mailto:abhijit@iitk.ac.in">Email</a></li>
+                <!-- EDIT THESE LINKS BELOW WITH YOUR ACTUAL URLS -->
+                <li><i class="fa-solid fa-graduation-cap"></i> <a href="https://scholar.google.com/citations?user=seW9mpUAAAAJ&hl=en&oi=ao" target="_blank">Google Scholar</a></li>
+                <li><i class="fa-brands fa-orcid"></i> <a href="YOUR_ORCID_URL_HERE" target="_blank">ORCID</a></li>
                 <li><i class="fa-brands fa-github"></i> <a href="https://github.com/abhibsws" target="_blank">GitHub</a></li>
-                <li><i class="fa-solid fa-file-pdf"></i> <a href="#" target="_blank">Curriculum Vitae</a></li>
+                <li><i class="fa-solid fa-file-pdf"></i> <a href="cv.pdf" target="_blank">Curriculum Vitae</a></li>
             </ul>
         </aside>
 
         <!-- Main Content -->
         <main class="content">
-            
-            <!-- About Section -->
-            <section id="about" class="section">
+            <section class="section">
                 <h2>About Me</h2>
                 <p>
-                    I am an Assistant Professor in the Department of Mathematics at the Indian Institute of Technology Kanpur (IIT Kanpur). 
-                    My research primarily focuses on the design, analysis, and implementation of robust numerical methods for Partial Differential Equations.
+                    I am an Assistant Professor in the Department of Mathematics and Statistics at the Indian Institute of Technology Kanpur (IIT Kanpur). 
+                    My research primarily focuses on the design, analysis, and implementation of robust numerical methods for Partial Differential Equations (PDEs).
                 </p>
             </section>
-
-            <!-- Research Section -->
-            <section id="research" class="section">
-                <h2>Research Interests</h2>
-                <ul class="item-list">
-                    <li><strong>Numerical Analysis for PDEs:</strong> Monotone & high-order schemes, structure-preserving discretizations, finite volume methods, and flux functions.</li>
-                    <li><strong>Scientific Computing & Solvers:</strong> Non-linear system solvers (e.g., Newton's method, Broyden's method), contraction mapping applications, and stability analysis.</li>
-                    <li><strong>Software Implementations:</strong> Numerical algorithm verification, MATLAB templates for comparative scheme analysis, and scientific computing.</li>
-                </ul>
-            </section>
-
-            <!-- Teaching Section -->
-            <section id="teaching" class="section">
-                <h2>Teaching & Course Work</h2>
-                <ul class="item-list">
-                    <li>
-                        <strong>MTH 308: Numerical Analysis and Scientific Computing – I</strong><br>
-                        <em>Topics covered:</em> Direct and iterative methods for linear/nonlinear systems, floating-point arithmetic, convergence analysis, and hands-on numerical labs.
-                    </li>
-                </ul>
-            </section>
-
-            <!-- Contact Section -->
-            <section id="contact" class="section">
-                <h2>Contact</h2>
-                <p>
-                    <strong>Department of Mathematics and Statistics</strong><br>
-                    Indian Institute of Technology Kanpur<br>
-                    Kanpur, Uttar Pradesh, 208016, India<br>
-                    <strong>Email:</strong> <a href="mailto:your_email@iitk.ac.in">your_email@iitk.ac.in</a>
-                </p>
-            </section>
-
         </main>
     </div>
 
